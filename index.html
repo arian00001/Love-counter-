@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Counter Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            lovebg: '#FFF5F7',
+            lovemid: '#F5D0D7',
+            loveaccent: '#8C1C34',
+            loveaccenthover: '#a32742',
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* Custom Scrollbar hide */
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* Elegant floating elements */
+    @keyframes custom-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(4deg); }
+    }
+    
+    /* Spurt heart pulse */
+    @keyframes heart-pulse-custom {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 6px rgba(140, 28, 52, 0.15)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 8px 12px rgba(140, 28, 52, 0.3)); }
+    }
+
+    /* Elegant Fade animations */
+    @keyframes setup-fade-in {
+      from { opacity: 0; transform: scale(0.97) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Falling hearts stream animation */
+    @keyframes falling-hearts-anim {
+      0% {
+        transform: translateY(-20px) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .animate-premium-float {
+      animation: custom-float 7s ease-in-out infinite;
+    }
+
+    .animate-heart-pulse {
+      animation: heart-pulse-custom 2.4s ease-in-out infinite;
+    }
+
+    .animate-setup-fade {
+      animation: setup-fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .falling-heart {
+      position: absolute;
+      animation: falling-hearts-anim linear forwards;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 md:p-6 transition-colors duration-500 bg-gradient-to-tr from-[#FFF5F7] via-[#F5D0D7] to-[#FFF5F7] w-full overflow-hidden relative font-sans text-loveaccent">
+
+  <div id="falling-hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+  <div class="relative w-full max-w-[430px] h-[100vh] md:h-[860px] md:rounded-[44px] overflow-hidden shadow-2xl flex flex-col bg-gradient-to-b from-[#FFF5F7] via-[#F5D0D7] to-[#FFF5F7] text-loveaccent border border-[#F5D0D7] transition-all duration-300 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 dark:text-pink-200 dark:border-gray-700">
+    
+    <div class="absolute top-10 left-10 w-44 h-44 rounded-full bg-lovemid blur-3xl pointer-events-none opacity-60 dark:bg-pink-900/20"></div>
+    <div class="absolute bottom-20 right-10 w-52 h-52 rounded-full bg-lovemid blur-3xl pointer-events-none opacity-60 dark:bg-pink-900/20"></div>
+
+    <div class="absolute inset-0 pointer-events-none opacity-20 mix-blend-multiply dark:mix-blend-overlay dark:opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="premium_hand_hearts" width="150" height="150" patternUnits="userSpaceOnUse">
+            <path d="M 30,40 C 20,20 0,20 0,40 C 0,60 20,75 30,90 C 40,75 60,60 60,40 C 60,20 40,20 30,40 Z" fill="none" stroke="#8C1C34" stroke-width="1.5" transform="rotate(15, 30, 50) scale(0.5)"/>
+            <path d="M 110,120 C 100,100 80,100 80,120 C 80,140 100,155 110,170 C 120,155 140,140 140,120 C 140,100 120,100 110,120 Z" fill="none" stroke="#8C1C34" stroke-width="1.5" transform="rotate(-12, 110, 130) scale(0.65)"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#premium_hand_hearts)" />
+      </svg>
+    </div>
+
+    <div id="screen-setup" class="relative z-10 flex flex-col h-full justify-between py-10 px-6 animate-setup-fade hidden">
+      <div class="absolute top-12 right-12 animate-premium-float text-loveaccent/20 text-3xl">❤</div>
+      <div class="absolute bottom-24 left-10 animate-premium-float text-loveaccent/15 text-2xl" style="animation-delay: 1.8s;">❤</div>
+
+      <div class="text-center mt-4">
+        <span class="text-xs font-bold text-loveaccent/70 dark:text-pink-300/70 tracking-widest uppercase block mb-1">Onboarding</span>
+        <h1 class="text-3xl md:text-4xl font-black tracking-tight">
+          Choose <span class="font-light block text-2xl md:text-3xl text-loveaccent/90 dark:text-pink-200/90 mt-1">your special date</span>
+        </h1>
+      </div>
+
+      <div class="w-full bg-lovemid/60 p-1.5 rounded-2xl flex max-w-[320px] mx-auto border border-white/40 shadow-sm backdrop-blur-md dark:bg-gray-700/60 dark:border-gray-600">
+        <button id="tab-btn-date" class="flex-1 py-3 text-center rounded-xl font-extrabold transition-all text-xs uppercase tracking-widest bg-white text-loveaccent shadow-md scale-[1.02] dark:bg-gray-800 dark:text-pink-200">
+          Date
+        </button>
+        <button id="tab-btn-time" class="flex-1 py-3 text-center rounded-xl font-extrabold transition-all text-xs uppercase tracking-widest text-loveaccent/80 hover:bg-white/30 dark:text-pink-300/80">
+          Time
+        </button>
+      </div>
+
+      <div class="w-full max-w-[340px] mx-auto bg-white/60 backdrop-blur-xl rounded-[32px] border border-white/50 p-6 shadow-xl flex flex-col items-center justify-center min-h-[220px] dark:bg-gray-800/60 dark:border-gray-700">
+        
+        <div id="wheel-container-date" class="w-full grid grid-cols-3 gap-2 relative overflow-hidden h-[160px]">
+          <div class="absolute inset-y-[58px] inset-x-0 bg-lovemid/55 rounded-2xl border-y border-loveaccent/20 pointer-events-none z-0 dark:bg-pink-900/30 dark:border-pink-500/20"></div>
+          
+          <div id="wheel-month" class="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none flex flex-col items-center py-[58px] z-10"></div>
+          
+          <div id="wheel-day" class="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none flex flex-col items-center py-[58px] z-10"></div>
+          
+          <div id="wheel-year" class="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none flex flex-col items-center py-[58px] z-10"></div>
+        </div>
+
+        <div id="wheel-container-time" class="w-full grid grid-cols-3 gap-2 relative overflow-hidden h-[160px] hidden">
+          <div class="absolute inset-y-[58px] inset-x-0 bg-lovemid/55 rounded-2xl border-y border-loveaccent/20 pointer-events-none z-0 dark:bg-pink-900/30 dark:border-pink-500/20"></div>
+          
+          <div id="wheel-hour" class="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none flex flex-col items-center py-[58px] z-10"></div>
+          
+          <div id="wheel-minute" class="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none flex flex-col items-center py-[58px] z-10"></div>
+          
+          <div id="wheel-ampm" class="h-full overflow-y-scroll snap-y snap-mandatory scrollbar-none flex flex-col items-center py-[58px] z-10"></div>
+        </div>
+
+      </div>
+
+      <div class="flex flex-col items-center pb-6 z-20">
+        <button id="setup-complete-btn" class="px-14 py-4 bg-loveaccent hover:bg-loveaccenthover text-white rounded-full font-black tracking-widest text-lg shadow-lg shadow-loveaccent/20 transition-all duration-300 active:scale-95 flex items-center gap-2">
+          Let's go 💖
+        </button>
+        <span class="text-xs text-loveaccent/70 dark:text-pink-300/70 mt-3 font-semibold tracking-wider uppercase select-none">
+          Start our counter!
+        </span>
+      </div>
+    </div>
+
+
+    <div id="screen-main" class="relative z-10 flex flex-col h-full justify-between py-8 px-6 animate-setup-fade hidden">
+      <header class="flex items-center justify-between">
+        <button id="btn-to-settings" class="p-3 bg-white/40 hover:bg-white/60 active:scale-95 transition-all rounded-full border border-white/50 text-loveaccent dark:bg-gray-800/50 dark:border-gray-700 dark:text-pink-200">
+          <i data-lucide="settings" class="w-5.5 h-5.5"></i>
+        </button>
+        
+        <div class="flex items-center gap-2 font-black text-lg tracking-wider text-loveaccent dark:text-pink-200 select-none animate-heart-pulse">
+          <span>❤</span>
+          <h1 class="font-extrabold uppercase tracking-widest text-xs">Love Counter</h1>
+          <span>❤</span>
+        </div>
+
+        <button id="btn-to-events" class="p-3 bg-white/40 hover:bg-white/60 active:scale-95 transition-all rounded-full border border-white/50 text-loveaccent dark:bg-gray-800/50 dark:border-gray-700 dark:text-pink-200">
+          <i data-lucide="calendar" class="w-5.5 h-5.5"></i>
+        </button>
+      </header>
+
+      <div class="text-center my-2">
+        <div class="flex items-center justify-center gap-2 font-bold text-xs text-loveaccent/80 dark:text-pink-300/80 tracking-widest uppercase">
+          <span>❤</span>
+          <span>In love for</span>
+          <span>❤</span>
+        </div>
+      </div>
+
+      <div class="flex-1 flex flex-col justify-center gap-4 max-w-[290px] mx-auto w-full py-2">
+        
+        <div data-index="0" class="capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200">
+          <span class="text-2xl font-black tracking-wide drop-shadow-xs" id="display-years">0 years</span>
+        </div>
+
+        <div data-index="1" class="capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200">
+          <span class="text-2xl font-black tracking-wide drop-shadow-xs" id="display-months">0 months</span>
+        </div>
+
+        <div data-index="2" class="capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200">
+          <span class="text-2xl font-black tracking-wide drop-shadow-xs" id="display-days">0 days</span>
+        </div>
+
+        <div data-index="3" class="capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200">
+          <span class="text-2xl font-black tracking-wide drop-shadow-xs" id="display-hours">0 hours</span>
+        </div>
+
+        <div data-index="4" class="capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200">
+          <span class="text-2xl font-black tracking-wide drop-shadow-xs" id="display-minutes">0 minutes</span>
+        </div>
+
+        <div data-index="5" class="capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200">
+          <span class="text-2xl font-black tracking-wide drop-shadow-xs" id="display-seconds">0 seconds</span>
+        </div>
+
+      </div>
+
+      <div id="focus-guide" class="text-center text-[10px] text-loveaccent/70 dark:text-pink-300/70 font-bold tracking-widest select-none uppercase">
+        TAP ANY VALUE TO FOCUS
+      </div>
+    </div>
+
+
+    <div id="screen-settings" class="relative z-10 flex flex-col h-full justify-between py-8 px-6 animate-setup-fade hidden">
+      <header class="flex items-center justify-between">
+        <button id="btn-settings-back" class="p-3 bg-white/40 hover:bg-white/60 active:scale-95 transition-all rounded-full border border-white/50 text-loveaccent dark:bg-gray-800/50 dark:border-gray-700 dark:text-pink-200">
+          <i data-lucide="chevron-left" class="w-5.5 h-5.5"></i>
+        </button>
+        
+        <div class="flex items-center gap-2 font-black text-lg tracking-wide text-loveaccent dark:text-pink-200">
+          <span>❤</span>
+          <h2>Settings</h2>
+          <span>❤</span>
+        </div>
+
+        <button id="btn-settings-more" class="p-3 bg-white/40 hover:bg-white/60 active:scale-95 transition-all rounded-full border border-white/50 text-loveaccent dark:bg-gray-800/50 dark:border-gray-700 dark:text-pink-200">
+          <i data-lucide="more-horizontal" class="w-5.5 h-5.5"></i>
+        </button>
+      </header>
+
+      <div class="flex-1 flex flex-col items-center justify-center text-center px-4">
+        <div class="flex items-center justify-center gap-2 font-bold text-xs text-loveaccent/70 dark:text-pink-300/70 tracking-widest uppercase mb-6">
+          <span>❤</span>
+          <span>The day it all began</span>
+          <span>❤</span>
+        </div>
+
+        <h3 class="text-3xl font-black tracking-wide mb-6 text-loveaccent dark:text-pink-200">You've met on</h3>
+        
+        <div class="space-y-2 mb-10">
+          <p id="settings-start-date" class="text-xl md:text-2xl font-light text-loveaccent/90 dark:text-pink-200/90 leading-relaxed">
+            The 29th of November, 2010
+          </p>
+          <p id="settings-start-time" class="text-xl md:text-2xl font-bold text-loveaccent dark:text-pink-100">
+            at 11:59 AM
+          </p>
+        </div>
+
+        <button id="btn-edit-setup" class="px-12 py-4 bg-loveaccent hover:bg-loveaccenthover text-white rounded-full font-black tracking-wider text-base shadow-lg shadow-loveaccent/20 transition-all duration-300">
+          Change Date
+        </button>
+      </div>
+
+      <div class="h-4"></div>
+    </div>
+
+
+    <div id="screen-events" class="relative z-10 flex flex-col h-full py-8 px-6 animate-setup-fade hidden">
+      <header class="flex items-center justify-between mb-8">
+        <button id="btn-events-back" class="p-3 bg-white/40 hover:bg-white/60 active:scale-95 transition-all rounded-full border border-white/50 text-loveaccent dark:bg-gray-800/50 dark:border-gray-700 dark:text-pink-200">
+          <i data-lucide="chevron-left" class="w-5.5 h-5.5"></i>
+        </button>
+        
+        <div class="flex items-center gap-2 font-black text-lg tracking-wide text-loveaccent dark:text-pink-200">
+          <span>❤</span>
+          <h2>Events</h2>
+          <span>❤</span>
+        </div>
+
+        <button id="btn-add-event-modal" class="p-3 bg-white/40 hover:bg-white/60 active:scale-95 transition-all rounded-full border border-white/50 text-loveaccent dark:bg-gray-800/50 dark:border-gray-700 dark:text-pink-200">
+          <i data-lucide="plus" class="w-5.5 h-5.5"></i>
+        </button>
+      </header>
+
+      <div id="events-list-container" class="flex-1 overflow-y-auto pr-1 space-y-4 scrollbar-none max-h-[72vh]">
+        </div>
+    </div>
+
+
+    <div id="bottom-sheet" class="absolute inset-0 z-50 flex items-end justify-center hidden">
+      <div id="bottom-sheet-backdrop" class="absolute inset-0 bg-black/35 backdrop-blur-md transition-opacity duration-300"></div>
+      
+      <div class="relative w-full bg-[#FFF5F7] text-[#8C1C34] rounded-t-[40px] px-6 pb-8 pt-4 shadow-2xl transition-all max-h-[85%] overflow-y-auto border-t border-[#F5D0D7] dark:bg-gray-900 dark:text-pink-200 dark:border-gray-800">
+        
+        <div class="w-14 h-1.5 bg-lovemid dark:bg-gray-700 rounded-full mx-auto mb-6"></div>
+
+        <div class="space-y-6">
+          
+          <div class="border-b border-[#F5D0D7] dark:border-gray-800 pb-5">
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 bg-white dark:bg-gray-800 rounded-xl mt-1 shadow-sm text-loveaccent dark:text-pink-200 border border-lovemid dark:border-gray-700">
+                <i data-lucide="download" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-black text-base">Install Love Counter APK</h4>
+                <p class="text-xs text-loveaccent/70 dark:text-pink-300/70 mt-0.5 mb-3 leading-relaxed">
+                  Apnar premium mobile dynamic APK app background verification bypass kore download korun.
+                </p>
+                
+                <div id="apk-download-progress-block" class="w-full bg-lovemid/40 dark:bg-gray-800 rounded-2xl p-4 border border-white dark:border-gray-700 shadow-inner space-y-2 hidden">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="flex items-center gap-1.5 text-loveaccent dark:text-pink-200">
+                      <i data-lucide="loader2" class="w-3.5 h-3.5 animate-spin"></i>
+                      Downloading APK...
+                    </span>
+                    <span id="download-percentage-lbl">0%</span>
+                  </div>
+                  <div class="w-full bg-white/50 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                    <div id="download-progress-fill" class="bg-loveaccent h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                  </div>
+                  <p id="download-status-text" class="text-[10px] text-center text-loveaccent/60 dark:text-pink-300/60 font-semibold uppercase tracking-wider">
+                    Preparing clean download stream...
+                  </p>
+                </div>
+
+                <button id="btn-trigger-apk-download" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-loveaccent text-white hover:bg-loveaccenthover rounded-2xl text-sm font-black shadow-md transition-all active:scale-[0.98]">
+                  <i data-lucide="download" class="w-4.5 h-4.5"></i>
+                  Download APK Standalone
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-b border-lovemid dark:border-gray-800 pb-5">
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 bg-white dark:bg-gray-800 rounded-xl mt-1 shadow-sm text-loveaccent dark:text-pink-200 border border-lovemid dark:border-gray-700">
+                <i data-lucide="trash-2" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-black text-base">Reset custom date</h4>
+                <p class="text-xs text-loveaccent/70 dark:text-pink-300/70 mt-0.5 mb-3 leading-relaxed">
+                  Abong shuru theke "Choose your special date" scroll pickers onboarding screen check koro.
+                </p>
+                
+                <button id="btn-reset-app" class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-white hover:bg-red-50 text-red-700 border border-red-200 rounded-2xl text-sm font-black shadow-sm transition-all dark:bg-gray-850 dark:border-red-900/40 dark:text-red-400">
+                  Reset and Setup Again
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between border-b border-lovemid dark:border-gray-800 pb-5">
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 bg-white dark:bg-gray-800 rounded-xl mt-0.5 shadow-sm text-loveaccent dark:text-pink-200 border border-lovemid dark:border-gray-700">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-black text-base">Insights & Facts</h4>
+                <p class="text-xs text-loveaccent/70 dark:text-pink-300/70 mt-0.5 leading-relaxed">
+                  Misty fun statistics abong alerts configure koro counter e.
+                </p>
+              </div>
+            </div>
+            
+            <button id="toggle-insights-btn" class="w-12 h-6.5 rounded-full p-1 transition-colors relative duration-200 focus:outline-none bg-loveaccent">
+              <div id="toggle-insights-ball" class="w-4.5 h-4.5 bg-white rounded-full shadow-md transition-transform duration-200 translate-x-5.5"></div>
+            </button>
+          </div>
+
+          <div class="border-b border-lovemid dark:border-gray-800 pb-5">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="p-2.5 bg-white dark:bg-gray-800 rounded-xl mt-0.5 shadow-sm text-loveaccent dark:text-pink-200 border border-lovemid dark:border-gray-700">
+                <i data-lucide="moon" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-black text-base">Theme style</h4>
+                <p class="text-xs text-loveaccent/70 dark:text-pink-300/70 mt-0.5 leading-relaxed">
+                  Toggle between sweet soft colors and clean layout looks.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 bg-white dark:bg-gray-850 p-1 rounded-2xl border border-lovemid dark:border-gray-700">
+              <button id="theme-btn-light" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-loveaccent text-white shadow">
+                <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                Light Soft
+              </button>
+              <button id="theme-btn-dark" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-all text-loveaccent/60 hover:text-loveaccent dark:text-pink-300/60">
+                <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                Dark Classic
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-xs text-loveaccent/50 dark:text-pink-300/50 uppercase tracking-widest mb-3">More Information</h4>
+            <button id="btn-show-about" class="w-full flex items-center justify-between p-4 bg-white hover:bg-lovemid/40 rounded-2xl transition-all border border-lovemid dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700/50 shadow-sm">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="info" class="w-5 h-5 text-loveaccent/60 dark:text-pink-300/60"></i>
+                <span class="font-black text-sm text-loveaccent dark:text-pink-200">About Love Counter</span>
+              </div>
+              <span class="text-loveaccent/50 dark:text-pink-300/50 text-xs font-bold">v1.1.2</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <div id="modal-add-event" class="absolute inset-0 z-50 flex items-center justify-center p-6 hidden">
+      <div id="modal-add-event-backdrop" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+      
+      <div class="relative w-full max-w-sm bg-[#FFF5F7] text-loveaccent rounded-[32px] p-6 shadow-2xl space-y-4 border border-lovemid dark:bg-gray-900 dark:text-pink-200 dark:border-gray-800">
+        <h3 class="text-lg font-black flex items-center gap-2">
+          <i data-lucide="calendar" class="w-5.5 h-5.5 text-loveaccent dark:text-pink-200"></i>
+          Add Milestone Event
+        </h3>
+        
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs text-loveaccent/70 dark:text-pink-300/70 uppercase font-bold mb-1">Event Title</label>
+            <input id="input-event-title" type="text" placeholder="e.g. Prothom meet, Misty bhalobasha shuru" class="w-full p-3 border border-lovemid dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-loveaccent dark:text-pink-200 placeholder-loveaccent/40 dark:placeholder-pink-300/40 font-semibold focus:outline-none focus:ring-2 focus:ring-loveaccent">
+          </div>
+
+          <div>
+            <label class="block text-xs text-loveaccent/70 dark:text-pink-300/70 uppercase font-bold mb-1">Date</label>
+            <input id="input-event-date" type="date" class="w-full p-3 border border-lovemid dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-loveaccent dark:text-pink-200 font-semibold focus:outline-none focus:ring-2 focus:ring-loveaccent">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button id="btn-cancel-add-event" class="flex-1 py-3 px-4 bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl text-sm font-black transition-all text-loveaccent/80 dark:text-pink-300/80 border border-lovemid dark:border-gray-700">
+            Cancel
+          </button>
+          <button id="btn-save-event" class="flex-1 py-3 px-4 bg-loveaccent hover:bg-loveaccenthover text-white rounded-xl text-sm font-black transition-all shadow-md">
+            Add Event
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="modal-about" class="absolute inset-0 z-50 flex items-center justify-center p-6 hidden">
+      <div id="modal-about-backdrop" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+      
+      <div class="relative w-full max-w-sm bg-[#FFF5F7] text-loveaccent rounded-[32px] p-6 shadow-2xl space-y-4 text-center border border-lovemid dark:bg-gray-900 dark:text-pink-200 dark:border-gray-800">
+        <div class="mx-auto w-16 h-16 bg-lovemid dark:bg-pink-900/30 text-loveaccent dark:text-pink-200 rounded-full flex items-center justify-center animate-premium-float">
+          <i data-lucide="heart" class="w-8 h-8 fill-current"></i>
+        </div>
+        <h3 class="text-xl font-black">Love Counter 💖</h3>
+        <p class="text-sm text-loveaccent/70 dark:text-pink-300/70 leading-relaxed font-semibold">
+          Beautiful, minimal and clean utility celebrating shared memories. Set your starting anniversary date, check detailed precision timers, focus capsules, and keep countdown milestones safe in memory.
+        </p>
+        <div class="pt-2">
+          <button id="btn-close-about-modal" class="w-full py-3 px-4 bg-white hover:bg-gray-100 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl text-sm font-black transition-all text-loveaccent/80 dark:text-pink-300/80 border border-lovemid dark:border-gray-700">
+            Close Info
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="insights-toast" class="absolute bottom-6 left-6 right-6 z-10 p-3 bg-white/70 backdrop-blur-xl border border-white/90 rounded-2xl flex items-center gap-2.5 text-xs select-none shadow-md dark:bg-gray-800/70 dark:border-gray-700 hidden">
+      <i data-lucide="sparkles" class="w-4 h-4 text-loveaccent flex-shrink-0 animate-pulse dark:text-pink-300"></i>
+      <p class="opacity-95 text-loveaccent dark:text-pink-200 font-bold tracking-wide" id="toast-fact-text">
+        Fun Fact: You've shared over 0 hours together! 💖
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // --- APP STATE ---
+    let hasSetup = localStorage.getItem('love_counter_setup_complete') === 'true';
+    let currentScreen = hasSetup ? 'main' : 'setup';
+    let startDate = localStorage.getItem('love_counter_start_date') 
+                    ? new Date(localStorage.getItem('love_counter_start_date')) 
+                    : new Date(2010, 10, 29, 11, 59);
+    let events = localStorage.getItem('love_counter_events') 
+                 ? JSON.parse(localStorage.getItem('love_counter_events')) 
+                 : [];
+    let focusUnit = null; // null or 0-5
+    let insightsEnabled = localStorage.getItem('love_counter_insights_enabled') !== 'false';
+    let theme = localStorage.getItem('love_counter_theme') || 'light';
+    let isDownloadingApk = false;
+    let setupTab = 'date'; // 'date' or 'time'
+
+    // Lists for selection wheels
+    const monthsList = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const yearsList = Array.from({ length: 40 }, (_, i) => 2000 + i); 
+    const daysList = Array.from({ length: 31 }, (_, i) => i + 1);
+    const hoursList = Array.from({ length: 12 }, (_, i) => i + 1);
+    const minutesList = Array.from({ length: 60 }, (_, i) => i);
+    const ampmList = ["AM", "PM"];
+
+    // Temp state holders for Scroll Wheels selection
+    let selectedMonth = "November";
+    let selectedDay = 29;
+    let selectedYear = 2010;
+    let selectedHour = 11;
+    let selectedMinute = 59;
+    let selectedAmpm = "AM";
+
+    // Dynamic Live Timer Holder values
+    let timeDiffObj = {
+      years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0,
+      totalYears: 0, totalMonths: 0, totalDays: 0, totalHours: 0, totalMinutes: 0, totalSeconds: 0
+    };
+
+    // --- DOM ELEMENT REFERENCES ---
+    const scrSetup = document.getElementById('screen-setup');
+    const scrMain = document.getElementById('screen-main');
+    const scrSettings = document.getElementById('screen-settings');
+    const scrEvents = document.getElementById('screen-events');
+
+    const btnTabDate = document.getElementById('tab-btn-date');
+    const btnTabTime = document.getElementById('tab-btn-time');
+    const wheelContDate = document.getElementById('wheel-container-date');
+    const wheelContTime = document.getElementById('wheel-container-time');
+
+    const wheelMonth = document.getElementById('wheel-month');
+    const wheelDay = document.getElementById('wheel-day');
+    const wheelYear = document.getElementById('wheel-year');
+    const wheelHour = document.getElementById('wheel-hour');
+    const wheelMinute = document.getElementById('wheel-minute');
+    const wheelAmpm = document.getElementById('wheel-ampm');
+
+    const bottomSheet = document.getElementById('bottom-sheet');
+    const toastFact = document.getElementById('insights-toast');
+    const toastFactText = document.getElementById('toast-fact-text');
+
+    // --- INITIALIZATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lucide icons
+      lucide.createIcons();
+      
+      // Load current theme setup
+      applyTheme(theme);
+
+      // Setup initial Onboarding Lists
+      initScrollWheels();
+
+      // Check localStorage on first load to determine which screen to show
+      if (localStorage.getItem('love_counter_setup_complete') === 'true') {
+        currentScreen = 'main';
+      } else {
+        currentScreen = 'setup';
+      }
+      switchScreen(currentScreen);
+
+      // Start the Precision Timer
+      calculateTime();
+      setInterval(calculateTime, 1000);
+
+      // Setup Event Listeners
+      setupEventHandlers();
+
+      // Render Events
+      renderEvents();
+    });
+
+    // --- THEME APPLY ENGINE ---
+    function applyTheme(targetTheme) {
+      theme = targetTheme;
+      localStorage.setItem('love_counter_theme', theme);
+      
+      const htmlEl = document.documentElement;
+      const themeBtnLight = document.getElementById('theme-btn-light');
+      const themeBtnDark = document.getElementById('theme-btn-dark');
+
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        themeBtnLight.className = "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-all text-loveaccent/60 hover:text-loveaccent dark:text-pink-300/60";
+        themeBtnDark.className = "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-loveaccent text-white shadow dark:bg-pink-700 dark:text-white";
+      } else {
+        htmlEl.classList.remove('dark');
+        themeBtnLight.className = "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-loveaccent text-white shadow";
+        themeBtnDark.className = "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-black transition-all text-loveaccent/60 hover:text-loveaccent dark:text-pink-300/60";
+      }
+    }
+
+    // --- SCREEN NAVIGATION ENGINE ---
+    function switchScreen(targetScreen) {
+      currentScreen = targetScreen;
+      
+      // Hide all screens
+      scrSetup.classList.add('hidden');
+      scrMain.classList.add('hidden');
+      scrSettings.classList.add('hidden');
+      scrEvents.classList.add('hidden');
+
+      if (currentScreen === 'setup') {
+        syncDateToSetup(startDate);
+        scrSetup.classList.remove('hidden');
+      } else if (currentScreen === 'main') {
+        scrMain.classList.remove('hidden');
+        triggerToastUpdate();
+      } else if (currentScreen === 'settings') {
+        scrSettings.classList.remove('hidden');
+        renderSettingsData();
+      } else if (currentScreen === 'events') {
+        scrEvents.classList.remove('hidden');
+        renderEvents();
+      }
+    }
+
+    // --- ONBOARDING WHEELS RENDER ---
+    function initScrollWheels() {
+      // Month
+      wheelMonth.innerHTML = monthsList.map(m => `
+        <button onclick="setSelectMonth('${m}')" class="h-[40px] snap-center shrink-0 flex items-center justify-center text-sm transition-all focus:outline-none ${selectedMonth === m ? 'text-loveaccent font-black text-lg scale-110 drop-shadow-sm dark:text-pink-100' : 'text-loveaccent/40 text-xs font-semibold dark:text-pink-300/40'}">
+          ${m.substring(0, 4)}
+        </button>
+      `).join('');
+
+      // Day
+      wheelDay.innerHTML = daysList.map(d => `
+        <button onclick="setSelectDay(${d})" class="h-[40px] snap-center shrink-0 flex items-center justify-center text-sm transition-all focus:outline-none ${selectedDay === d ? 'text-loveaccent font-black text-lg scale-110 drop-shadow-sm dark:text-pink-100' : 'text-loveaccent/45 text-xs font-semibold dark:text-pink-300/40'}">
+          ${d}
+        </button>
+      `).join('');
+
+      // Year
+      wheelYear.innerHTML = yearsList.map(y => `
+        <button onclick="setSelectYear(${y})" class="h-[40px] snap-center shrink-0 flex items-center justify-center text-sm transition-all focus:outline-none ${selectedYear === y ? 'text-loveaccent font-black text-lg scale-110 drop-shadow-sm dark:text-pink-100' : 'text-loveaccent/45 text-xs font-semibold dark:text-pink-300/40'}">
+          ${y}
+        </button>
+      `).join('');
+
+      // Hour
+      wheelHour.innerHTML = hoursList.map(h => `
+        <button onclick="setSelectHour(${h})" class="h-[40px] snap-center shrink-0 flex items-center justify-center text-sm transition-all focus:outline-none ${selectedHour === h ? 'text-loveaccent font-black text-lg scale-110 drop-shadow-sm dark:text-pink-100' : 'text-loveaccent/45 text-xs dark:text-pink-300/40'}">
+          ${h}
+        </button>
+      `).join('');
+
+      // Minute
+      wheelMinute.innerHTML = minutesList.map(m => `
+        <button onclick="setSelectMinute(${m})" class="h-[40px] snap-center shrink-0 flex items-center justify-center text-sm transition-all focus:outline-none ${selectedMinute === m ? 'text-loveaccent font-black text-lg scale-110 drop-shadow-sm dark:text-pink-100' : 'text-loveaccent/45 text-xs dark:text-pink-300/40'}">
+          ${m.toString().padStart(2, '0')}
+        </button>
+      `).join('');
+
+      // AM/PM
+      wheelAmpm.innerHTML = ampmList.map(ap => `
+        <button onclick="setSelectAmpm('${ap}')" class="h-[40px] snap-center shrink-0 flex items-center justify-center text-sm transition-all focus:outline-none ${selectedAmpm === ap ? 'text-loveaccent font-black text-lg scale-110 drop-shadow-sm dark:text-pink-100' : 'text-loveaccent/45 text-xs dark:text-pink-300/40'}">
+          ${ap}
+        </button>
+      `).join('');
+    }
+
+    // --- SYNC SELECTIONS ---
+    window.setSelectMonth = (m) => { selectedMonth = m; initScrollWheels(); };
+    window.setSelectDay = (d) => { selectedDay = d; initScrollWheels(); };
+    window.setSelectYear = (y) => { selectedYear = y; initScrollWheels(); };
+    window.setSelectHour = (h) => { selectedHour = h; initScrollWheels(); };
+    window.setSelectMinute = (m) => { selectedMinute = m; initScrollWheels(); };
+    window.setSelectAmpm = (ap) => { selectedAmpm = ap; initScrollWheels(); };
+
+    function syncDateToSetup(dateToSync) {
+      const m = monthsList[dateToSync.getMonth()];
+      const d = dateToSync.getDate();
+      const y = dateToSync.getFullYear();
+      
+      let h = dateToSync.getHours();
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12;
+      h = h ? h : 12;
+
+      selectedMonth = m;
+      selectedDay = d;
+      selectedYear = y;
+      selectedHour = h;
+      selectedMinute = dateToSync.getMinutes();
+      selectedAmpm = ampm;
+
+      initScrollWheels();
+    }
+
+    // --- PRECISION TIMER CALCULATION ---
+    function calculateTime() {
+      const now = new Date();
+      let diffMs = now.getTime() - startDate.getTime();
+      const isPast = diffMs >= 0;
+      diffMs = Math.abs(diffMs);
+
+      const totalSecs = Math.floor(diffMs / 1000);
+      const totalMins = Math.floor(totalSecs / 60);
+      const totalHrs = Math.floor(totalMins / 60);
+      const totalDays = Math.floor(totalHrs / 24);
+      
+      let totalMonths = 0;
+      let startTemp = new Date(startDate);
+      if (isPast) {
+        while (startTemp <= now) {
+          startTemp.setMonth(startTemp.getMonth() + 1);
+          if (startTemp <= now) totalMonths++;
+        }
+      } else {
+        while (startTemp >= now) {
+          startTemp.setMonth(startTemp.getMonth() - 1);
+          if (startTemp >= now) totalMonths++;
+        }
+      }
+      
+      const totalYears = Math.floor(totalMonths / 12);
+
+      let calcYrs = now.getFullYear() - startDate.getFullYear();
+      let calcMths = now.getMonth() - startDate.getMonth();
+      let calcDays = now.getDate() - startDate.getDate();
+      let calcHrs = now.getHours() - startDate.getHours();
+      let calcMins = now.getMinutes() - startDate.getMinutes();
+      let calcSecs = now.getSeconds() - startDate.getSeconds();
+
+      if (calcSecs < 0) {
+        calcSecs += 60;
+        calcMins--;
+      }
+      if (calcMins < 0) {
+        calcMins += 60;
+        calcHrs--;
+      }
+      if (calcHrs < 0) {
+        calcHrs += 24;
+        calcDays--;
+      }
+      if (calcDays < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        calcDays += prevMonth.getDate();
+        calcMths--;
+      }
+      if (calcMths < 0) {
+        calcMths += 12;
+        calcYrs--;
+      }
+
+      timeDiffObj = {
+        years: Math.max(0, calcYrs),
+        months: Math.max(0, calcMths),
+        days: Math.max(0, calcDays),
+        hours: Math.max(0, calcHrs),
+        minutes: Math.max(0, calcMins),
+        seconds: Math.max(0, calcSecs),
+        totalYears,
+        totalMonths,
+        totalDays,
+        totalHours: totalHrs,
+        totalMinutes: totalMins,
+        totalSeconds: totalSecs
+      };
+
+      // Update counters display
+      renderMainCounters();
+    }
+
+    // --- RENDER COUNTER TEXTS & FOCUS STATE ---
+    function renderMainCounters() {
+      if (currentScreen !== 'main') return;
+
+      const labels = [
+        { key: 'years', total: 'totalYears', labelSingle: 'year', labelPlural: 'years' },
+        { key: 'months', total: 'totalMonths', labelSingle: 'month', labelPlural: 'months' },
+        { key: 'days', total: 'totalDays', labelSingle: 'day', labelPlural: 'days' },
+        { key: 'hours', total: 'totalHours', labelSingle: 'hour', labelPlural: 'hours' },
+        { key: 'minutes', total: 'totalMinutes', labelSingle: 'minute', labelPlural: 'minutes' },
+        { key: 'seconds', total: 'totalSeconds', labelSingle: 'second', labelPlural: 'seconds' }
+      ];
+
+      const elements = [
+        document.getElementById('display-years'),
+        document.getElementById('display-months'),
+        document.getElementById('display-days'),
+        document.getElementById('display-hours'),
+        document.getElementById('display-minutes'),
+        document.getElementById('display-seconds')
+      ];
+
+      labels.forEach((item, index) => {
+        const currentVal = timeDiffObj[item.key];
+        const totalVal = timeDiffObj[item.total];
+        const displayEl = elements[index];
+        const parentEl = displayEl.parentElement;
+
+        if (focusUnit === null) {
+          displayEl.innerText = `${currentVal} ${currentVal === 1 ? item.labelSingle : item.labelPlural}`;
+          parentEl.className = "capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 hover:scale-105 bg-white/40 border border-white/60 hover:bg-white/60 text-loveaccent shadow-sm dark:bg-gray-800/40 dark:border-gray-700 dark:hover:bg-gray-800/60 dark:text-pink-200";
+        } else if (focusUnit === index) {
+          displayEl.innerText = `${totalVal.toLocaleString()} ${totalVal === 1 ? item.labelSingle : item.labelPlural}`;
+          parentEl.className = "capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-20 scale-110 font-bold bg-[#F5D0D7] border-2 border-[#8C1C34]/30 shadow-lg text-[#8C1C34] dark:bg-pink-900/40 dark:border-pink-500/50 dark:text-pink-100";
+        } else {
+          displayEl.innerText = `${currentVal} ${currentVal === 1 ? item.labelSingle : item.labelPlural}`;
+          parentEl.className = "capsule-unit transition-all duration-300 cursor-pointer flex items-center justify-center select-none rounded-[24px] h-12 border border-transparent bg-white/10 opacity-30 text-loveaccent/60 dark:bg-gray-800/10 dark:text-pink-300/30";
+        }
+      });
+
+      if (insightsEnabled) {
+        toastFactText.innerText = `Fun Fact: You've shared over ${timeDiffObj.totalHours ? timeDiffObj.totalHours.toLocaleString() : "..."} hours together! 💖`;
+      }
+    }
+
+    // --- FLOATING HEARTS ANIMATION EFFECT ---
+    function triggerHearts() {
+      const container = document.getElementById('falling-hearts-container');
+      container.innerHTML = '';
+      
+      const count = 30;
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'falling-heart text-loveaccent opacity-90 dark:text-pink-400';
+        heart.innerText = '❤';
+        
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1.8;
+        const size = Math.random() * 20 + 14;
+        const duration = Math.random() * 2.5 + 1.8;
+
+        heart.style.left = `${left}%`;
+        heart.style.animationDelay = `${delay}s`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.fontSize = `${size}px`;
+
+        container.appendChild(heart);
+      }
+
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 4500);
+    }
+
+    // --- SETUP EVENT HANDLERS ---
+    function setupEventHandlers() {
+      // Setup Tab Switcher Date
+      btnTabDate.addEventListener('click', () => {
+        setupTab = 'date';
+        btnTabDate.className = "flex-1 py-3 text-center rounded-xl font-extrabold transition-all text-xs uppercase tracking-widest bg-white text-loveaccent shadow-md scale-[1.02] dark:bg-gray-800 dark:text-pink-200";
+        btnTabTime.className = "flex-1 py-3 text-center rounded-xl font-extrabold transition-all text-xs uppercase tracking-widest text-loveaccent/80 hover:bg-white/30 dark:text-pink-300/80";
+        wheelContDate.classList.remove('hidden');
+        wheelContTime.classList.add('hidden');
+      });
+
+      // Setup Tab Switcher Time
+      btnTabTime.addEventListener('click', () => {
+        setupTab = 'time';
+        btnTabTime.className = "flex-1 py-3 text-center rounded-xl font-extrabold transition-all text-xs uppercase tracking-widest bg-white text-loveaccent shadow-md scale-[1.02] dark:bg-gray-800 dark:text-pink-200";
+        btnTabDate.className = "flex-1 py-3 text-center rounded-xl font-extrabold transition-all text-xs uppercase tracking-widest text-loveaccent/80 hover:bg-white/30 dark:text-pink-300/80";
+        wheelContTime.classList.remove('hidden');
+        wheelContDate.classList.add('hidden');
+      });
+
+      // Let's Go Complete setup Action
+      document.getElementById('setup-complete-btn').addEventListener('click', () => {
+        const monthIndex = monthsList.indexOf(selectedMonth);
+        let absoluteHour = selectedHour;
+        if (selectedAmpm === "PM" && selectedHour < 12) absoluteHour += 12;
+        if (selectedAmpm === "AM" && selectedHour === 12) absoluteHour = 0;
+
+        startDate = new Date(selectedYear, monthIndex, selectedDay, absoluteHour, selectedMinute, 0);
+        hasSetup = true;
+        
+        localStorage.setItem('love_counter_start_date', startDate.toISOString());
+        localStorage.setItem('love_counter_setup_complete', 'true');
+        
+        switchScreen('main');
+        triggerHearts();
+      });
+
+      // Navigation events settings, back buttons
+      document.getElementById('btn-to-settings').addEventListener('click', () => {
+        switchScreen('settings');
+      });
+
+      document.getElementById('btn-settings-back').addEventListener('click', () => {
+        switchScreen('main');
+      });
+
+      document.getElementById('btn-to-events').addEventListener('click', () => {
+        switchScreen('events');
+      });
+
+      document.getElementById('btn-events-back').addEventListener('click', () => {
+        switchScreen('main');
+      });
+
+      document.getElementById('btn-edit-setup').addEventListener('click', () => {
+        switchScreen('setup');
+      });
+
+      // Capsule click handlers (focus states)
+      document.querySelectorAll('.capsule-unit').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const index = parseInt(el.getAttribute('data-index'));
+          if (focusUnit === index) {
+            focusUnit = null;
+          } else {
+            focusUnit = index;
+          }
+          const focusGuide = document.getElementById('focus-guide');
+          focusGuide.innerText = focusUnit !== null ? "TAP VALUE TO RETURN" : "TAP ANY VALUE TO FOCUS";
+          renderMainCounters();
+        });
+      });
+
+      // Options Panel bottom drawer controls
+      document.getElementById('btn-settings-more').addEventListener('click', () => {
+        bottomSheet.classList.remove('hidden');
+      });
+
+      document.getElementById('bottom-sheet-backdrop').addEventListener('click', () => {
+        bottomSheet.classList.add('hidden');
+      });
+
+      // Standalone APK Download Logic with live progressive loader
+      document.getElementById('btn-trigger-apk-download').addEventListener('click', () => {
+        if (isDownloadingApk) return;
+        
+        isDownloadingApk = true;
+        const downloadBtn = document.getElementById('btn-trigger-apk-download');
+        const progressBlock = document.getElementById('apk-download-progress-block');
+        const fillBar = document.getElementById('download-progress-fill');
+        const lblPercentage = document.getElementById('download-percentage-lbl');
+        const lblStatus = document.getElementById('download-status-text');
+
+        downloadBtn.classList.add('hidden');
+        progressBlock.classList.remove('hidden');
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          const randomStep = Math.floor(Math.random() * 15) + 5;
+          progress = Math.min(progress + randomStep, 100);
+
+          fillBar.style.width = `${progress}%`;
+          lblPercentage.innerText = `${progress}%`;
+
+          if (progress >= 100) {
+            clearInterval(interval);
+            lblStatus.innerText = "Bypass Success! Triggering file stream";
+            
+            const targetDownloadUrl = 'https://raw.githubusercontent.com/arian00001/apk/main/base.apk';
+            const link = document.createElement('a');
+            link.href = targetDownloadUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => {
+              isDownloadingApk = false;
+              downloadBtn.classList.remove('hidden');
+              progressBlock.classList.add('hidden');
+              bottomSheet.classList.add('hidden');
+            }, 2500);
+          } else {
+            lblStatus.innerText = "Preparing clean download stream...";
+          }
+        }, 250);
+      });
+
+      // App Reset Action
+      document.getElementById('btn-reset-app').addEventListener('click', () => {
+        localStorage.removeItem('love_counter_setup_complete');
+        localStorage.removeItem('love_counter_start_date');
+        hasSetup = false;
+        bottomSheet.classList.add('hidden');
+        switchScreen('setup');
+      });
+
+      // Theme toggle handlers
+      document.getElementById('theme-btn-light').addEventListener('click', () => applyTheme('light'));
+      document.getElementById('theme-btn-dark').addEventListener('click', () => applyTheme('dark'));
+
+      // Insights status toggle
+      document.getElementById('toggle-insights-btn').addEventListener('click', () => {
+        insightsEnabled = !insightsEnabled;
+        localStorage.setItem('love_counter_insights_enabled', insightsEnabled);
+        
+        const toggleBall = document.getElementById('toggle-insights-ball');
+        const toggleBtn = document.getElementById('toggle-insights-btn');
+
+        if (insightsEnabled) {
+          toggleBall.className = "w-4.5 h-4.5 bg-white rounded-full shadow-md transition-transform duration-200 translate-x-5.5";
+          toggleBtn.className = "w-12 h-6.5 rounded-full p-1 transition-colors relative duration-200 focus:outline-none bg-loveaccent";
+        } else {
+          toggleBall.className = "w-4.5 h-4.5 bg-white rounded-full shadow-md transition-transform duration-200 translate-x-0";
+          toggleBtn.className = "w-12 h-6.5 rounded-full p-1 transition-colors relative duration-200 focus:outline-none bg-lovemid dark:bg-gray-750";
+        }
+
+        triggerToastUpdate();
+      });
+
+      // Event Modal Actions
+      document.getElementById('btn-add-event-modal').addEventListener('click', () => {
+        document.getElementById('modal-add-event').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-cancel-add-event').addEventListener('click', () => {
+        document.getElementById('modal-add-event').classList.add('hidden');
+        document.getElementById('input-event-title').value = '';
+        document.getElementById('input-event-date').value = '';
+      });
+
+      document.getElementById('modal-add-event-backdrop').addEventListener('click', () => {
+        document.getElementById('modal-add-event').classList.add('hidden');
+      });
+
+      document.getElementById('btn-save-event').addEventListener('click', () => {
+        const title = document.getElementById('input-event-title').value;
+        const date = document.getElementById('input-event-date').value;
+
+        if (title && date) {
+          const eventObj = {
+            id: crypto.randomUUID(),
+            title: title,
+            date: date
+          };
+          events.unshift(eventObj);
+          localStorage.setItem('love_counter_events', JSON.stringify(events));
+
+          document.getElementById('input-event-title').value = '';
+          document.getElementById('input-event-date').value = '';
+          document.getElementById('modal-add-event').classList.add('hidden');
+          
+          renderEvents();
+          triggerHearts();
+        }
+      });
+
+      // About Modal Toggle
+      document.getElementById('btn-show-about').addEventListener('click', () => {
+        bottomSheet.classList.add('hidden');
+        document.getElementById('modal-about').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-about-modal').addEventListener('click', () => {
+        document.getElementById('modal-about').classList.add('hidden');
+      });
+
+      document.getElementById('modal-about-backdrop').addEventListener('click', () => {
+        document.getElementById('modal-about').classList.add('hidden');
+      });
+    }
+
+    // --- MANAGE SETTINGS PAGE DATA VIEW ---
+    function renderSettingsData() {
+      const day = startDate.getDate();
+      const year = startDate.getFullYear();
+      const monthName = monthsList[startDate.getMonth()];
+      
+      let suffix = 'th';
+      if (day === 1 || day === 21 || day === 31) suffix = 'st';
+      else if (day === 2 || day === 22) suffix = 'nd';
+      else if (day === 3 || day === 23) suffix = 'rd';
+
+      let hours = startDate.getHours();
+      const minutes = startDate.getMinutes().toString().padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+
+      document.getElementById('settings-start-date').innerText = `The ${day}${suffix} of ${monthName}, ${year}`;
+      document.getElementById('settings-start-time').innerText = `at ${hours}:${minutes} ${ampm}`;
+    }
+
+    // --- MANAGE EVENTS PAGE LISTS ---
+    function renderEvents() {
+      const container = document.getElementById('events-list-container');
+      container.innerHTML = '';
+
+      if (events.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center px-6 mt-16">
+            <div class="w-24 h-24 bg-white/50 dark:bg-gray-800 rounded-3xl border border-[#F5D0D7] dark:border-gray-700 flex items-center justify-center shadow-lg relative mb-6 animate-premium-float">
+              <div class="absolute top-2 left-6 w-3 h-3 bg-loveaccent dark:bg-pink-400 rounded-full"></div>
+              <div class="absolute top-2 right-6 w-3 h-3 bg-loveaccent dark:bg-pink-400 rounded-full"></div>
+              <i data-lucide="heart" class="w-10 h-10 text-loveaccent dark:text-pink-300 fill-loveaccent/40"></i>
+            </div>
+            <h3 class="text-xl font-black mb-2 tracking-wide text-loveaccent dark:text-pink-200">No events yet</h3>
+            <p class="text-sm text-loveaccent/70 dark:text-pink-300/70 leading-relaxed font-semibold">
+              Misty bhalobasha o miloner special muhurto gulo (anniversary, first date) ekhoni track koro! Tap + icon.
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      events.forEach(event => {
+        const evDate = new Date(event.date);
+        const now = new Date();
+        const diff = evDate.getTime() - now.getTime();
+        const isFuture = diff > 0;
+        const absDiff = Math.abs(diff);
+        const days = Math.floor(absDiff / (1000 * 60 * 60 * 24));
+        
+        let countdownText = `${days} days ago 💖`;
+        if (days === 0) {
+          countdownText = "Today! 🎉";
+        } else if (isFuture) {
+          countdownText = `In ${days} days ⏳`;
+        }
+
+        const dateStr = evDate.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+        const row = document.createElement('div');
+        row.className = "p-4 bg-white/50 dark:bg-gray-850 backdrop-blur-xl rounded-2xl border border-white/60 dark:border-gray-700 flex items-center justify-between gap-4 transition-all hover:bg-white/70 dark:hover:bg-gray-800/80 shadow-sm";
+        row.innerHTML = `
+          <div class="flex-1">
+            <h4 class="font-extrabold text-lg leading-tight mb-1 text-loveaccent dark:text-pink-200">${event.title}</h4>
+            <div class="flex items-center gap-2 text-xs text-loveaccent/70 dark:text-pink-300/70 font-semibold">
+              <span>${dateStr}</span>
+              <span>•</span>
+              <span class="text-loveaccenthover dark:text-pink-300">${countdownText}</span>
+            </div>
+          </div>
+          <button onclick="deleteEvent('${event.id}')" class="p-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 rounded-xl transition-colors focus:outline-none" aria-label="Delete event">
+            <i data-lucide="trash-2" class="w-4.5 h-4.5"></i>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+
+      lucide.createIcons();
+    }
+
+    // --- DELETE EVENT ACTION ---
+    window.deleteEvent = (id) => {
+      events = events.filter(e => e.id !== id);
+      localStorage.setItem('love_counter_events', JSON.stringify(events));
+      renderEvents();
+    };
+
+    // --- INSIGHTS / FACTS TOAST VISIBILITY CONTROL ---
+    function triggerToastUpdate() {
+      if (insightsEnabled && currentScreen === 'main') {
+        toastFact.classList.remove('hidden');
+      } else {
+        toastFact.classList.add('hidden');
+      }
+    }
+  </script>
+
+</body>
+  </html>
