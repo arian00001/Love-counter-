@@ -73,6 +73,12 @@
       }
     }
 
+    /* Popup scale animation */
+    @keyframes popup-scale-in {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .animate-premium-float {
       animation: custom-float 7s ease-in-out infinite;
     }
@@ -83,6 +89,10 @@
 
     .animate-setup-fade {
       animation: setup-fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-popup-in {
+      animation: popup-scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     .falling-heart {
@@ -96,6 +106,52 @@
 <body class="min-h-screen flex items-center justify-center p-0 md:p-6 transition-colors duration-500 bg-gradient-to-tr from-[#FFF5F7] via-[#F5D0D7] to-[#FFF5F7] w-full overflow-hidden relative font-sans text-loveaccent">
 
   <div id="falling-hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+  <div id="install-popup-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 hidden">
+    <div class="w-full max-w-[360px] bg-white rounded-[32px] shadow-2xl overflow-hidden animate-popup-in border border-white/10 text-gray-900">
+      
+      <div class="flex flex-col items-center pt-8 px-6 pb-5">
+        <div class="w-20 h-20 bg-gradient-to-b from-[#2e2e2e] to-[#1c1c1c] rounded-[24px] flex items-center justify-center shadow-lg mb-5">
+          <svg class="w-10 h-10 drop-shadow-[0_4px_10px_rgba(239,68,68,0.4)]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#popupHeartGrad)" />
+            <defs>
+              <radialGradient id="popupHeartGrad" cx="30%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff5e7e" />
+                <stop offset="60%" stop-color="#ef4444" />
+                <stop offset="100%" stop-color="#b91c1c" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h2 class="text-xl font-bold text-center text-gray-900 leading-snug px-2">
+          Would you like to install Love Counter as an app?
+        </h2>
+
+        <p class="text-sm text-center text-gray-500 mt-2.5 leading-relaxed max-w-[260px]">
+          Gain access to additional features, including notifications and more.
+        </p>
+      </div>
+
+      <div class="border-t border-gray-100 w-full"></div>
+
+      <div class="p-5 flex flex-col gap-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="closeInstallPopup()" class="w-full py-3.5 px-4 bg-[#f2f4f7] hover:bg-[#e4e7ec] active:scale-[0.98] text-gray-800 text-[14px] font-bold rounded-2xl transition-all duration-200">
+            No, later
+          </button>
+          <button onclick="triggerDirectDownload()" class="w-full py-3.5 px-4 bg-[#111] hover:bg-black active:scale-[0.98] text-white text-[14px] font-bold rounded-2xl transition-all duration-200 shadow-sm">
+            Yes, install
+          </button>
+        </div>
+        <button onclick="closeInstallPopup(true)" class="text-gray-400 hover:text-gray-600 text-[13px] font-semibold transition-colors duration-200 mx-auto block py-0.5">
+          Never ask again
+        </button>
+      </div>
+
+    </div>
+  </div>
+
 
   <div class="relative w-full max-w-[430px] h-[100vh] md:h-[860px] md:rounded-[44px] overflow-hidden shadow-2xl flex flex-col bg-gradient-to-b from-[#FFF5F7] via-[#F5D0D7] to-[#FFF5F7] text-loveaccent border border-[#F5D0D7] transition-all duration-300 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 dark:text-pink-200 dark:border-gray-700">
     
@@ -540,6 +596,47 @@
     const toastFact = document.getElementById('insights-toast');
     const toastFactText = document.getElementById('toast-fact-text');
 
+    // --- INSTALL POPUP FUNCTIONS ---
+    function checkAndShowInstallPopup() {
+      const neverAsk = localStorage.getItem('love_counter_never_ask_popup') === 'true';
+      if (!neverAsk) {
+        // Website এ আসার ২ সেকেন্ড পর পপআপ দেখাবে
+        setTimeout(() => {
+          const overlay = document.getElementById('install-popup-overlay');
+          overlay.classList.remove('hidden');
+          setTimeout(() => {
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+          }, 50);
+        }, 2000);
+      }
+    }
+
+    function closeInstallPopup(neverAskAgain = false) {
+      if (neverAskAgain) {
+        localStorage.setItem('love_counter_never_ask_popup', 'true');
+      }
+      const overlay = document.getElementById('install-popup-overlay');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 300);
+    }
+
+    function triggerDirectDownload() {
+      // পপআপটি বন্ধ করবে
+      closeInstallPopup();
+      
+      // সরাসরি আপনার APK ফাইল ডাউনলোড ট্রিগার করবে
+      const targetDownloadUrl = 'https://raw.githubusercontent.com/arian00001/apk/main/base.apk';
+      const link = document.createElement('a');
+      link.href = targetDownloadUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     // --- INITIALIZATION ---
     window.addEventListener('DOMContentLoaded', () => {
       // Initialize Lucide icons
@@ -568,6 +665,9 @@
 
       // Render Events
       renderEvents();
+
+      // Trigger Install Popup Check
+      checkAndShowInstallPopup();
     });
 
     // --- THEME APPLY ENGINE ---
@@ -971,6 +1071,7 @@
       document.getElementById('btn-reset-app').addEventListener('click', () => {
         localStorage.removeItem('love_counter_setup_complete');
         localStorage.removeItem('love_counter_start_date');
+        localStorage.removeItem('love_counter_never_ask_popup'); // পপআপও রিসেট হবে
         hasSetup = false;
         bottomSheet.classList.add('hidden');
         switchScreen('setup');
@@ -1151,4 +1252,4 @@
   </script>
 
 </body>
-            </html>
+  </html>
